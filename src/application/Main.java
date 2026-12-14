@@ -3,6 +3,7 @@ package application;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Hashtable;
 import java.util.List;
 
 import javafx.application.Application;
@@ -27,19 +28,21 @@ public class Main extends Application {
 	private final Label minLabel = new Label("Minimum number:");
 	private final Label maxLabel = new Label("Maximum number:");
 	private final Label qtyLabel = new Label("Quantity of balls:");
-	private final Slider minField = new Slider(0,100,1);
-	private final Slider maxField = new Slider(0,100,49);;
+	private final Slider minField = new Slider(1,100,1);
+	private final Slider maxField = new Slider(1,100,49);;
 	private final Slider qtyField = new Slider(1,6,6);
 	private final GridPane form = new GridPane();
 	private final Button generate = new Button("Generate Lotto Numbers");
-	private final Label lottoNumbersLabel = new Label("Your lotto numbers are:");
-	private final Label lottoNumbers = new Label("");
+	private final Label lottoNumbersLabel = new Label();
+	private final Label lottoNumbers = new Label();
+	
 	
 	// - Containers
 		private final VBox lottoResults = new VBox(8, lottoNumbersLabel, lottoNumbers); 
 		private final VBox quickPickLotto = new VBox(8, form, generate, lottoResults); 
 	
-	
+		private final Hashtable<Integer, String> runResults = new Hashtable<>();
+		
 	@Override
 	public void start(Stage primaryStage) {
 		//Styles
@@ -49,8 +52,8 @@ public class Main extends Application {
 		minField.setMajorTickUnit(1);
 		maxField.setMajorTickUnit(1);
 		qtyField.setMajorTickUnit(1);
-		minField.setMinorTickCount(12);
-		maxField.setMinorTickCount(12);
+		minField.setMinorTickCount(0);
+		maxField.setMinorTickCount(0);
 		qtyField.setMinorTickCount(0);
 		minField.setBlockIncrement(1);
 		maxField.setBlockIncrement(1);
@@ -61,9 +64,9 @@ public class Main extends Application {
 		minField.setShowTickLabels(true);
 		maxField.setShowTickLabels(true);
 		qtyField.setShowTickLabels(true);
-		
-		//Hide results
-		lottoResults.setVisible(false);
+		minField.setShowTickMarks(true);
+		maxField.setShowTickMarks(true);
+		qtyField.setShowTickMarks(true);
 		
 		//Align items to middle.
 		quickPickLotto.setAlignment(Pos.CENTER);
@@ -82,7 +85,7 @@ public class Main extends Application {
         
         generate.setOnAction(e -> {
         	List<Integer> numbers = generateLottoNumbers((int) qtyField.getValue(),(int) minField.getValue(),(int) maxField.getValue());
-        	lottoResults.setVisible(true);
+        	lottoNumbersLabel.setText("Your lotto numbers are:");
         	
         	int i = numbers.size();
         	String nums = "";

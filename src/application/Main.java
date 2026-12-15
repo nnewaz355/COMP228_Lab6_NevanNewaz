@@ -76,31 +76,12 @@ public class Main extends Application {
         form.add(runsLabel, 0, 3);
         form.add(runsField, 1, 3);
         
-        //load results into hashtable
-        loadResultsIntoHashTable();
-        
         
         // call the method... 
         
        
         
         generate.setOnAction(genHandler);
-        
-        /*lottoNumbersLabel.setText("Your lotto numbers are:");
-    	List<Integer> numbers = generateLottoNumbers(Integer.parseInt(qtyField.getValue()),Integer.parseInt(minField.getValue()),Integer.parseInt(maxField.getValue()));
-    	
-    	int i = numbers.size();
-    	String nums = "";
-    	for (int n: numbers) {
-    		nums += n;
-    		i -= 1;
-    		
-    		if (i>0) {
-    			nums += ", ";
-    		}
-    	}
-    	
-    	lottoNumbers.setText(nums);*/
         
 		BorderPane root = new BorderPane();
 		
@@ -110,29 +91,6 @@ public class Main extends Application {
 		primaryStage.setScene(new Scene(root)); // Place the scene in the stage
 		primaryStage.show(); // Display the stage
 	}
-	
-	
-	public void loadResultsIntoHashTable() {
-		try (Connection conn = Database.getDBConnection();
-	             Statement stmt = conn.createStatement();
-	             ResultSet rs = stmt.executeQuery("SELECT run_number, numbers FROM lotto_results")) {
-
-	            // Process the result set and populate the HashMap
-	            while (rs.next()) {
-	                String runNumber = rs.getString("run_number");
-	                String numbers = rs.getString("numbers");
-	                resultsTable.put(runNumber, numbers); // Store data in the map or table.. 
-	            }
-	            System.out.println("Data loaded into HashTable");
-
-	        } catch (SQLException e) {
-	            e.printStackTrace();
-	            return;
-	        } catch (NullPointerException e) {
-	        	//Even though I solved the defect, I will keep this catch for defensive purposes
-	        	lottoNumbersLabel.setText("Could not load into Hash Table!");
-	        }
-	    }
 	
 	public static void main(String[] args) {
 		launch(args);

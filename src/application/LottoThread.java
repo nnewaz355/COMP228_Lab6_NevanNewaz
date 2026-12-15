@@ -1,5 +1,6 @@
 package application;
 
+import java.sql.SQLException;
 import java.util.List;
 
 import javafx.application.Platform;
@@ -38,7 +39,7 @@ public class LottoThread implements Runnable {
 		} catch (Exception ex) {
 			Platform.runLater(() -> {
 				main.lottoNumbersLabel.setText("Error on Run " + runNumber + ":");
-				main.lottoNumbers.setText(ex.getMessage());
+				main.lottoNumbers.setText("Unexpected error!");
 			});
 		}
 	}

@@ -18,12 +18,19 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 	@Override
 	public void handle(ActionEvent e) {  
 		try {
+			main.generate.setDisable(true);
 			List<Thread> threads = new ArrayList<>();
 			List<LottoThread> tasks = new ArrayList<>();
 			int min = Integer.parseInt(main.minField.getText().trim());
 	        int max = Integer.parseInt(main.maxField.getText().trim());
 	        int qty = Integer.parseInt(main.qtyField.getText().trim());
 	        int runs = Integer.parseInt(main.runsField.getText().trim());
+	        
+	        if (runs <1 || runs > 5) {
+	        	main.lottoNumbersLabel.setText("Can only generate between 1 and 5 runs.");
+	        	main.generate.setDisable(false);
+	        	return;
+	        }
 	        
 			List numbers = RandomNos.generateLottoNumbers(qty, min, max);
 			
@@ -46,16 +53,13 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 				LottoThread task = tasks.get(i);
 				String line = "Run " + (i+1) + ": " + task.getFormatted()+"\n";
 				lottoNosText += line;
-				System.out.println(line);
 			}
-			System.out.println(lottoNosText);
 			main.lottoNumbers.setText(lottoNosText);
-			main.loadResultsIntoHashTable();
         	main.lottoNumbersLabel.setText("Your lotto numbers are: ");
         	main.generate.setDisable(false);
 		} catch (NumberFormatException ex) {
             main.lottoNumbersLabel.setText("Input Error:");
-            main.lottoNumbers.setText("Please enter valid integers.");
+            main.lottoNumbers.setText("Please complete all fields and enter valid integers.");
             main.generate.setDisable(false);
         } catch (Exception ex){
         	main.lottoNumbersLabel.setText("Unexpected Error!");

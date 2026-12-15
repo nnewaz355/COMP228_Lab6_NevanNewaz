@@ -1,6 +1,5 @@
 package application;
 
-import java.sql.SQLException;
 import java.util.List;
 
 public class LottoThread implements Runnable {
@@ -10,7 +9,6 @@ public class LottoThread implements Runnable {
 	private final int min;
 	private final int max;
 	private final Main main;
-	private final LottoResultsDao dao = new LottoResultsDao();
 	private String formatted;
 	private Exception error;
 
@@ -28,14 +26,6 @@ public class LottoThread implements Runnable {
 			List<Integer> numbers = RandomNos.generateLottoNumbers(qty, min, max);
 
 			formatted = numbers.toString().replace("[", "").replace("]", "");
-			
-			//reused pattern from Week 10 Lab
-			int resultId = dao.saveResults(runNumber, formatted);
-			if (resultId > 0) {
-				System.out.println("Run "+ runNumber + " successfully inserted into database!");
-			} else {
-				throw new SQLException("Failed to insert Run " + runNumber + " into database.");
-			}
 
 			synchronized (main.resultsTable) {
 				main.resultsTable.put("Run " + runNumber, formatted);

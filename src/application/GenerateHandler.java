@@ -1,5 +1,6 @@
 package application;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +11,7 @@ import javafx.event.EventHandler;
 
 public class GenerateHandler implements EventHandler<ActionEvent> {
 	private final Main main;
+	private final LottoResultsDao dao = new LottoResultsDao();
 
     public GenerateHandler(Main main) {
         this.main = main;
@@ -67,6 +69,16 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 			}
 			main.lottoNumbers.setText(lottoNosText);
         	main.lottoNumbersLabel.setText("Your lotto numbers are: ");
+        	//reused pattern from Week 10 Lab
+			for (int i = 1; i<=main.resultsTable.size(); i++) {
+				//reused pattern from Week 10 Lab
+				int resultId = dao.saveResults(i, main.resultsTable.get(i));
+				if (resultId > 0) {
+					System.out.println("Run "+ i + " successfully inserted into database!");
+				} else {
+					throw new SQLException("Failed to insert Run " + i + " into database.");
+				}
+			}
         	main.generate.setDisable(false);
 		} catch (NumberFormatException ex) {
             main.lottoNumbersLabel.setText("Input Error:");

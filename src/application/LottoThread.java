@@ -28,7 +28,7 @@ public class LottoThread implements Runnable {
 			formatted = numbers.toString().replace("[", "").replace("]", "");
 
 			synchronized (main.resultsTable) {
-				main.resultsTable.put("Run " + runNumber, formatted);
+				main.resultsTable.put(runNumber, formatted);
 			}
 			
 		} catch (Exception ex) {

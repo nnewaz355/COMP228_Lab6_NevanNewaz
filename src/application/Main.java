@@ -31,7 +31,7 @@ public class Main extends Application {
 	public final Button generate = new Button("Generate Lotto Numbers");
 	public final Label lottoNumbersLabel = new Label();
 	public final TextArea lottoNumbers = new TextArea();
-	Hashtable<String, String> resultsTable = new Hashtable<>();  
+	Hashtable<Integer, String> resultsTable = new Hashtable<>();  
 	
 	GenerateHandler genHandler = new GenerateHandler(this);
 	// - Containers

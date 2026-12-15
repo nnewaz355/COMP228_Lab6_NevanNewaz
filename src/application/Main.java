@@ -1,30 +1,17 @@
 package application;
-	
-import java.security.SecureRandom;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Hashtable;
-import java.util.List;
 
 import javafx.application.Application;
-import javafx.concurrent.Task;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 
@@ -49,9 +36,7 @@ public class Main extends Application {
 	GenerateHandler genHandler = new GenerateHandler(this);
 	// - Containers
 		private final VBox lottoResults = new VBox(8, lottoNumbersLabel, lottoNumbers); 
-		private final VBox quickPickLotto = new VBox(8, form, generate, lottoResults); 
-	
-		private final Hashtable<Integer, String> runResults = new Hashtable<>();
+		private final VBox quickPickLotto = new VBox(8, form, generate, lottoResults);
 		
 	@Override
 	public void start(Stage primaryStage) {

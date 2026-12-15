@@ -78,7 +78,7 @@ public class Main extends Application {
         
         
         // call the method... 
-        
+        lottoNumbers.setEditable(false);
        
         
         generate.setOnAction(genHandler);

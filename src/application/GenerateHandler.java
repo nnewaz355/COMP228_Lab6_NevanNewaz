@@ -18,7 +18,6 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 	@Override
 	public void handle(ActionEvent e) {  
 		try {
-			main.generate.setDisable(true);
 			List<Thread> threads = new ArrayList<>();
 			List<LottoThread> tasks = new ArrayList<>();
 			int min = Integer.parseInt(main.minField.getText().trim());
@@ -29,10 +28,16 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 	        if (runs <1 || runs > 5) {
 	        	main.lottoNumbersLabel.setText("Can only generate between 1 and 5 runs.");
 	        	main.generate.setDisable(false);
+	        	main.lottoNumbers.setText(""); //intercept a MISS where lottoNumbers stay displayed even after illegal arguments
 	        	return;
 	        }
 	        
-			List numbers = RandomNos.generateLottoNumbers(qty, min, max);
+	        if (min < 0 || min > 100 || max < 0 || max > 100) {
+	        	main.lottoNumbersLabel.setText("Number limits must be between 0 and 100");
+	        	main.generate.setDisable(false);
+	        	main.lottoNumbers.setText(""); //intercept a MISS where lottoNumbers stay displayed even after illegal arguments
+	        	return;
+	        }
 			
 			
 			main.lottoNumbersLabel.setText("Generating numbers and saving...");
@@ -51,6 +56,12 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 			for (int i = 0; i<threads.size(); i++) {
 				threads.get(i).join();
 				LottoThread task = tasks.get(i);
+				if (task.getError() != null) {
+				    main.lottoNumbersLabel.setText("Error on Run " + (i + 1) + ":");
+				    main.lottoNumbers.setText(task.getError().getMessage());
+				    main.generate.setDisable(false);
+				    return;
+				}
 				String line = "Run " + (i+1) + ": " + task.getFormatted()+"\n";
 				lottoNosText += line;
 			}
@@ -61,8 +72,10 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
             main.lottoNumbersLabel.setText("Input Error:");
             main.lottoNumbers.setText("Please complete all fields and enter valid integers.");
             main.generate.setDisable(false);
-        } catch (Exception ex){
-        	main.lottoNumbersLabel.setText("Unexpected Error!");
+        } catch (Exception ex) { //Potential blunder intercepted
+            main.lottoNumbersLabel.setText("Unexpected Error!");
+            main.lottoNumbers.setText(ex.getMessage() != null ? ex.getMessage() : "An unexpected error occurred.");
+            main.generate.setDisable(false);
         }
 		
 		

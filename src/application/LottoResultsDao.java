@@ -31,6 +31,7 @@ public class LottoResultsDao {
 			if (null != connection) {
 				connection.rollback();
 			}
+			throw exception; //blunder intercepted; SQLException catcher throws back the exception. This aims to solve the swallowing issue.
 		} finally {
 			if (null != resultSet) {
 				resultSet.close();

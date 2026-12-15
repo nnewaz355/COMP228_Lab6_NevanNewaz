@@ -20,6 +20,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -42,7 +43,7 @@ public class Main extends Application {
 	public final GridPane form = new GridPane();
 	public final Button generate = new Button("Generate Lotto Numbers");
 	public final Label lottoNumbersLabel = new Label();
-	public final Label lottoNumbers = new Label();
+	public final TextArea lottoNumbers = new TextArea();
 	Hashtable<String, String> resultsTable = new Hashtable<>();  
 	
 	GenerateHandler genHandler = new GenerateHandler(this);

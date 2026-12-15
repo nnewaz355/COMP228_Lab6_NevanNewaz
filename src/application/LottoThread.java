@@ -12,6 +12,7 @@ public class LottoThread implements Runnable {
 	private final int max;
 	private final Main main;
 	private final LottoResultsDao dao = new LottoResultsDao();
+	private String formatted;
 
 	public LottoThread(int runNumber, int qty, int min, int max, Main main) {
 		this.runNumber = runNumber;
@@ -26,7 +27,7 @@ public class LottoThread implements Runnable {
 		try {
 			List<Integer> numbers = RandomNos.generateLottoNumbers(qty, min, max);
 
-			String formatted = numbers.toString().replace("[", "").replace("]", "");
+			formatted = numbers.toString().replace("[", "").replace("]", "");
 
 			dao.saveResults(runNumber, formatted);
 
@@ -34,21 +35,15 @@ public class LottoThread implements Runnable {
 				main.resultsTable.put("Run " + runNumber, formatted);
 			}
 			
-			Platform.runLater(() -> {
-				String currentLottoNosText = main.lottoNumbers.getText();
-				String line = "Run " + runNumber + ": " + formatted;
-				if (currentLottoNosText == null || currentLottoNosText.isEmpty()) {
-					main.lottoNumbers.setText(line);
-				} else {
-					main.lottoNumbers.setText(currentLottoNosText + "\n" + line);
-				}
-				System.out.println(main.lottoNumbers.getText());
-			});
 		} catch (Exception ex) {
 			Platform.runLater(() -> {
 				main.lottoNumbersLabel.setText("Error on Run " + runNumber + ":");
 				main.lottoNumbers.setText(ex.getMessage());
 			});
 		}
+	}
+	
+	public String getFormatted() {
+		return formatted;
 	}
 }

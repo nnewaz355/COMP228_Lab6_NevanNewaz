@@ -1,5 +1,6 @@
 package application;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javafx.event.ActionEvent;
@@ -17,6 +18,8 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 	@Override
 	public void handle(ActionEvent e) {  
 		try {
+			List<Thread> threads = new ArrayList<>();
+			List<LottoThread> tasks = new ArrayList<>();
 			int min = Integer.parseInt(main.minField.getText().trim());
 	        int max = Integer.parseInt(main.maxField.getText().trim());
 	        int qty = Integer.parseInt(main.qtyField.getText().trim());
@@ -24,30 +27,39 @@ public class GenerateHandler implements EventHandler<ActionEvent> {
 	        
 			List numbers = RandomNos.generateLottoNumbers(qty, min, max);
 			
+			
 			main.lottoNumbersLabel.setText("Generating numbers and saving...");
 			main.generate.setDisable(true);
 			for (int i = 0; i < runs; i++) {
 				int runNumber = i+1;
 				
-				Thread thread =
-                        new Thread(
-                                new LottoThread(runNumber, qty, min, max, main));
+				LottoThread task = new LottoThread(runNumber, qty, min, max, main);
+				Thread thread = new Thread(task);
 
+				tasks.add(task);
+                threads.add(thread);
                 thread.start();
 			}
-			
+			String lottoNosText = "";
+			for (int i = 0; i<threads.size(); i++) {
+				threads.get(i).join();
+				LottoThread task = tasks.get(i);
+				String line = "Run " + (i+1) + ": " + task.getFormatted()+"\n";
+				lottoNosText += line;
+				System.out.println(line);
+			}
+			System.out.println(lottoNosText);
+			main.lottoNumbers.setText(lottoNosText);
+			main.loadResultsIntoHashTable();
+        	main.lottoNumbersLabel.setText("Your lotto numbers are: ");
+        	main.generate.setDisable(false);
 		} catch (NumberFormatException ex) {
             main.lottoNumbersLabel.setText("Input Error:");
             main.lottoNumbers.setText("Please enter valid integers.");
             main.generate.setDisable(false);
         } catch (Exception ex){
         	main.lottoNumbersLabel.setText("Unexpected Error!");
-        }finally {
-        	main.loadResultsIntoHashTable();
-        	main.lottoNumbersLabel.setText("Your lotto numbers are: ");
-        	main.generate.setDisable(false);
         }
-		
 		
 		
 	}
